@@ -5,29 +5,21 @@ import 'package:ion_network_mobile/core/utils/constants.dart';
 import 'package:ion_network_mobile/shared/theme/presentation/blocs/cubit/theme_cubit.dart';
 
 extension BuildContextExtensions on BuildContext {
-  /// Tampilkan SnackBar dari mana saja menggunakan rootScaffoldMessengerKey
+  /// Tampilkan SnackBar dari mana saja menggunakan rootScaffoldMessengerKey.
+  /// Warna otomatis menggunakan [AppColors] dari theme aktif.
   void showSnackbar({
     required String message,
     MessageType type = MessageType.info,
     Duration duration = const Duration(seconds: 3),
   }) {
-    Color backgroundColor;
-    IconData icon;
+    final colors = appColors;
 
-    switch (type) {
-      case MessageType.success:
-        backgroundColor = Colors.green.shade700;
-        icon = Icons.check_circle_outline;
-      case MessageType.warning:
-        backgroundColor = Colors.orange.shade700;
-        icon = Icons.warning_amber_outlined;
-      case MessageType.danger:
-        backgroundColor = Colors.red.shade700;
-        icon = Icons.error_outline;
-      case MessageType.info:
-        backgroundColor = Colors.blueGrey.shade700;
-        icon = Icons.info_outline;
-    }
+    final (backgroundColor, icon) = switch (type) {
+      MessageType.success => (colors.success, Icons.check_circle_outline),
+      MessageType.warning => (colors.warning, Icons.warning_amber_outlined),
+      MessageType.danger => (colors.danger, Icons.error_outline),
+      MessageType.info => (colors.info, Icons.info_outline),
+    };
 
     rootScaffoldMessengerKey.currentState?.showSnackBar(
       SnackBar(
@@ -46,6 +38,7 @@ extension BuildContextExtensions on BuildContext {
         backgroundColor: backgroundColor,
         duration: duration,
         behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
   }

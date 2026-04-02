@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ion_network_mobile/core/extensions/context_extensions.dart';
+import 'package:ion_network_mobile/core/utils/constants.dart';
 import 'package:ion_network_mobile/features/splash/presentation/blocs/splash_bloc.dart';
 import 'package:ion_network_mobile/injector.dart';
 
-/// Wrapper: menyediakan SplashBloc dan dispatch event SplashStarted
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 
@@ -51,19 +52,18 @@ class _SplashViewState extends State<_SplashView>
 
   @override
   Widget build(BuildContext context) {
+    final primaryColor = context.colorScheme.primary;
+    final onPrimary = context.colorScheme.onPrimary;
+
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
         switch (state) {
           case SplashSuccess():
-            // Navigasi ke home setelah berhasil
             context.go('/');
           case SplashFailure():
-            // Tampilkan pesan error lalu tetap navigate ke home
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: Colors.red.shade700,
-              ),
+            context.showSnackbar(
+              message: state.message,
+              type: MessageType.danger,
             );
             Future.delayed(const Duration(seconds: 2), () {
               if (context.mounted) context.go('/');
@@ -74,7 +74,7 @@ class _SplashViewState extends State<_SplashView>
         }
       },
       child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: primaryColor,
         body: SafeArea(
           child: Center(
             child: FadeTransition(
@@ -82,45 +82,42 @@ class _SplashViewState extends State<_SplashView>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Logo / Icon
                   Container(
                     width: 120,
                     height: 120,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.15),
+                      color: onPrimary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(32),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.wifi_tethering,
                       size: 64,
-                      color: Colors.white,
+                      color: onPrimary,
                     ),
                   ),
                   const SizedBox(height: 32),
-                  // Nama App
                   Text(
                     'ION Network',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.2,
-                        ),
+                    style: context.textTheme.headlineMedium?.copyWith(
+                      color: onPrimary,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Connecting You, Always',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Colors.white.withValues(alpha: 0.8),
-                        ),
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: onPrimary.withValues(alpha: 0.8),
+                    ),
                   ),
                   const SizedBox(height: 64),
-                  // Loading indicator saat SplashLoading
                   BlocBuilder<SplashBloc, SplashState>(
                     builder: (context, state) {
                       return switch (state) {
-                        SplashLoading() => const CircularProgressIndicator(
+                        SplashLoading() => CircularProgressIndicator(
                             valueColor:
-                                AlwaysStoppedAnimation<Color>(Colors.white),
+                                AlwaysStoppedAnimation<Color>(onPrimary),
                             strokeWidth: 2,
                           ),
                         _ => const SizedBox.shrink(),
