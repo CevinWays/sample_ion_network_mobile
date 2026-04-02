@@ -1,0 +1,35 @@
+{
+  "@@locale": "id",
+  "appTitle": "ION Network",
+  "@appTitle": {
+    "description": "Judul aplikasi"
+  },
+  "welcomeMessage": "Selamat datang di ION Network",
+  "@welcomeMessage": {
+    "description": "Pesan selamat datang di halaman home"
+  },
+  "errorGeneral": "Terjadi kesalahan. Silakan coba lagi.",
+  "@errorGeneral": {
+    "description": "Pesan error umum"
+  },
+  "errorNetwork": "Error jaringan. Periksa koneksi internet Anda.",
+  "@errorNetwork": {
+    "description": "Pesan error jaringan"
+  },
+  "errorUnauthorized": "Sesi habis. Silakan login kembali.",
+  "@errorUnauthorized": {
+    "description": "Pesan error tidak terautentikasi"
+  },
+  "buttonRetry": "Coba Lagi",
+  "@buttonRetry": {
+    "description": "Label tombol retry"
+  },
+  "buttonOk": "OK",
+  "@buttonOk": {
+    "description": "Label tombol OK"
+  },
+  "buttonCancel": "Batal",
+  "@buttonCancel": {
+    "description": "Label tombol batal"
+  }
+}

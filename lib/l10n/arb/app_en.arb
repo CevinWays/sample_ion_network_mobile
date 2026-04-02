@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "appTitle": "ION Network",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "welcomeMessage": "Welcome to ION Network",
+  "@welcomeMessage": {
+    "description": "Welcome message shown on home screen"
+  },
+  "errorGeneral": "Something went wrong. Please try again.",
+  "@errorGeneral": {
+    "description": "Generic error message"
+  },
+  "errorNetwork": "Network error. Please check your connection.",
+  "@errorNetwork": {
+    "description": "Network error message"
+  },
+  "errorUnauthorized": "Session expired. Please login again.",
+  "@errorUnauthorized": {
+    "description": "Unauthorized error message"
+  },
+  "buttonRetry": "Retry",
+  "@buttonRetry": {
+    "description": "Retry button label"
+  },
+  "buttonOk": "OK",
+  "@buttonOk": {
+    "description": "OK button label"
+  },
+  "buttonCancel": "Cancel",
+  "@buttonCancel": {
+    "description": "Cancel button label"
+  }
+}
