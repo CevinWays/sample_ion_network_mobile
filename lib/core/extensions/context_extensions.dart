@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ion_network_mobile/app/theme/app_colors.dart';
 import 'package:ion_network_mobile/core/utils/constants.dart';
+import 'package:ion_network_mobile/shared/theme/presentation/blocs/cubit/theme_cubit.dart';
 
 extension BuildContextExtensions on BuildContext {
   /// Tampilkan SnackBar dari mana saja menggunakan rootScaffoldMessengerKey
@@ -51,10 +54,18 @@ extension BuildContextExtensions on BuildContext {
   MediaQueryData get mediaQuery => MediaQuery.of(this);
   double get screenWidth => mediaQuery.size.width;
   double get screenHeight => mediaQuery.size.height;
-  bool get isDarkMode => mediaQuery.platformBrightness == Brightness.dark;
+
+  /// Cek apakah tema aktif saat ini adalah dark mode
+  bool get isDarkMode => theme.brightness == Brightness.dark;
 
   /// Shortcut untuk Theme
   ThemeData get theme => Theme.of(this);
   TextTheme get textTheme => theme.textTheme;
   ColorScheme get colorScheme => theme.colorScheme;
+
+  /// Custom color tokens (success, warning, danger, text, background, dll.)
+  AppColors get appColors => theme.extension<AppColors>()!;
+
+  /// Shortcut untuk ThemeCubit
+  ThemeCubit get themeCubit => read<ThemeCubit>();
 }

@@ -12,7 +12,11 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:ion_network_mobile/core/config/app_config.dart' as _i240;
 import 'package:ion_network_mobile/core/di/injectable_module.dart' as _i282;
+import 'package:ion_network_mobile/core/local/hive/hive_storage.dart' as _i217;
+import 'package:ion_network_mobile/core/local/sqflite/app_database.dart'
+    as _i74;
 import 'package:ion_network_mobile/features/splash/data/datasources/splash_remote_datasource.dart'
     as _i106;
 import 'package:ion_network_mobile/features/splash/data/repositories/splash_repository_impl.dart'
@@ -25,6 +29,10 @@ import 'package:ion_network_mobile/features/splash/presentation/blocs/splash_blo
     as _i90;
 import 'package:ion_network_mobile/shared/flash/presentation/blocs/cubit/flash_cubit.dart'
     as _i220;
+import 'package:ion_network_mobile/shared/theme/data/repositories/theme_repository.dart'
+    as _i640;
+import 'package:ion_network_mobile/shared/theme/presentation/blocs/cubit/theme_cubit.dart'
+    as _i906;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -44,7 +52,20 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i220.FlashCubit>(() => _i220.FlashCubit());
-    gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
+    gh.lazySingleton<_i240.AppConfig>(() => _i240.AppConfig());
+    gh.lazySingleton<_i217.HiveStorage>(() => _i217.HiveStorage());
+    gh.lazySingleton<_i74.AppDatabase>(
+      () => _i74.AppDatabase(),
+      dispose: (i) => i.close(),
+    );
+    gh.lazySingleton<_i640.ThemeRepository>(
+        () => _i640.ThemeRepository(gh<_i217.HiveStorage>()));
+    gh.factory<_i906.ThemeCubit>(
+        () => _i906.ThemeCubit(gh<_i640.ThemeRepository>()));
+    gh.lazySingleton<_i361.Dio>(() => registerModule.dio(
+          gh<_i240.AppConfig>(),
+          gh<_i217.HiveStorage>(),
+        ));
     gh.lazySingleton<_i106.SplashRemoteDataSource>(
         () => _i106.SplashRemoteDataSourceImpl(gh<_i361.Dio>()));
     gh.lazySingleton<_i986.SplashRepository>(
